@@ -154,3 +154,8 @@ footer{padding-top:var(--s7);padding-bottom:var(--s7);gap:var(--s5)}
   .top nav a[aria-current=page]{background:var(--gold);border-color:var(--gold);color:#2a0042;box-shadow:3px 3px 0 #2a0042}
 }
 .top nav{position:relative}
+
+/* Serviço sem preço: atalho para perguntar o valor no WhatsApp */
+.ask-price{color:#128c4a;font-weight:800;text-decoration:underline}
+:root[data-theme=dark] .ask-price{color:#8fe3a8}
+.service-detail + .promo-note{margin-top:var(--s3)}

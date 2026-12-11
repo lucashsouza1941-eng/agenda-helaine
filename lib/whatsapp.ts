@@ -14,3 +14,8 @@ export function helaineWhatsAppLink(text?: string): string | null {
 export function notifyHelaineLink(b: { service_id: string; service_name?: string | null; date: string; time: string }): string | null {
   return helaineWhatsAppLink(`Olá, Helaine! Acabei de agendar pelo site: ${bookingServiceName(b)}, dia ${formatDateBR(b.date)} às ${b.time}.`);
 }
+
+/** Link do WhatsApp para a cliente perguntar o valor de um serviço sem preço no site. */
+export function priceQuestionLink(serviceName: string): string | null {
+  return helaineWhatsAppLink(`Olá, Helaine! Vi no site e queria saber o valor de ${serviceName}.`);
+}

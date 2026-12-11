@@ -1,7 +1,7 @@
 'use client';
 import { useActionState, useRef } from 'react';
 import { addService, saveOpeningSlots, saveServices } from '@/app/admin/actions';
-import { CATEGORY_LABELS, type ServiceCategory } from '@/lib/data';
+import { CATEGORY_LABELS, NO_PRICE, type ServiceCategory } from '@/lib/data';
 import type { ServiceWithStatus } from '@/lib/settings';
 
 function Feedback({ state }: { state: { error: string; ok: string } }) {
@@ -14,7 +14,7 @@ function ServiceFields({ suffix, s }: { suffix: string; s?: ServiceWithStatus })
   return <div className="fields">
     <label>Nome<input name={`name${suffix}`} defaultValue={s?.name} required minLength={2} maxLength={60} placeholder="Ex.: Fulani Braids" /></label>
     <label>Aparece em<select name={`category${suffix}`} defaultValue={s?.category ?? 'tranca'}>{(Object.keys(CATEGORY_LABELS) as ServiceCategory[]).map((c) => <option key={c} value={c}>{CATEGORY_LABELS[c]}</option>)}</select></label>
-    <label>Preço<input name={`price${suffix}`} defaultValue={!s || s.price === 'A definir' ? '' : s.price} maxLength={40} placeholder="Ex.: a partir de R$ 250,00" /></label>
+    <label>Preço<input name={`price${suffix}`} defaultValue={!s || s.price === NO_PRICE ? '' : s.price} maxLength={40} placeholder="Ex.: a partir de R$ 250,00" /></label>
     <label>Duração (texto que a cliente lê)<input name={`duration${suffix}`} defaultValue={s?.duration} maxLength={40} placeholder="Ex.: 3 a 4 horas" /></label>
     <label>Tempo reservado na agenda (horas)<input name={`hours${suffix}`} defaultValue={s ? hours(s.minutes) : ''} inputMode="decimal" required maxLength={5} placeholder="Ex.: 4 ou 4,5" /></label>
     {s && <label className="check"><input type="checkbox" name={`active${suffix}`} defaultChecked={s.active} /> Mostrar no site</label>}
@@ -31,7 +31,7 @@ export function ServicesForm({ services, editable }: { services: ServiceWithStat
       <input type="hidden" name="ids" value={s.id} />
       <ServiceFields suffix={`_${s.id}`} s={s} />
     </details>)}
-    <p className="muted small">Toque num serviço para editar. Preço em branco aparece como “A definir”. O tempo reservado bloqueia a agenda: enquanto um atendimento não termina, nenhuma cliente consegue marcar outro. Mudar o tempo não altera agendamentos já feitos. Para tirar um serviço do site, desmarque “Mostrar no site”.</p>
+    <p className="muted small">Toque num serviço para editar. Preço em branco aparece como “Consulte no WhatsApp”, com um botão para a cliente perguntar o valor. O tempo reservado bloqueia a agenda: enquanto um atendimento não termina, nenhuma cliente consegue marcar outro. Mudar o tempo não altera agendamentos já feitos. Para tirar um serviço do site, desmarque “Mostrar no site”.</p>
     <Feedback state={state} />
     <button className="btn gold" disabled={pending}>{pending ? 'Salvando...' : 'Salvar serviços'}</button>
   </form>;

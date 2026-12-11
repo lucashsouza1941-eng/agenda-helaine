@@ -203,3 +203,19 @@ footer{padding-top:var(--s7);padding-bottom:var(--s7);gap:var(--s5)}
   .service-card.open .meta{white-space:normal;font-size:13px}
 }
 @media(max-width:600px){.service-card.open .meta{padding:0;justify-content:flex-start;width:100%}}
+
+/* ---------- Toque: nada clicável com menos de 44 px ---------- */
+.theme-toggle{width:44px;height:44px}
+.text-link{display:inline-block;padding-top:var(--s3);padding-bottom:var(--s2)}
+.brand small,.admin-brand small{font-size:10px}
+@media(max-width:600px){
+  .service-book{min-height:44px}
+  .conta-link,.cancel-link,.whatsapp-link{display:inline-block;padding-top:var(--s3);padding-bottom:var(--s3)}
+}
+/* Telas bem estreitas (320 px): preço e tempo podem quebrar em duas linhas */
+@media(max-width:350px){
+  .service-card .meta{flex-wrap:wrap;white-space:normal;row-gap:2px}
+  .service-name{font-size:17px}
+  .hero h1{font-size:42px}
+  .page-title h1{font-size:38px}
+}

@@ -63,7 +63,10 @@ export async function createBooking(input: {
   serviceId: string; date: string; time: string; name: string; phone: string; email: string; notes?: string; captcha?: string;
 }): Promise<{ id: string } | { error: string }> {
   if (!supabaseConfigured()) return { error: NOT_CONFIGURED };
-  const name = input.name.trim(), phone = input.phone.trim(), email = input.email.trim(), notes = (input.notes ?? '').trim();
+  // O navegador pode mandar qualquer coisa: tudo vira texto antes de ser conferido.
+  const str = (v: unknown) => (typeof v === 'string' ? v : '').trim();
+  input = { ...input, serviceId: str(input?.serviceId), date: str(input?.date), time: str(input?.time), captcha: str(input?.captcha) };
+  const name = str(input.name), phone = str(input.phone), email = str(input.email), notes = str(input.notes);
   const [services, timeSlots, closing] = await Promise.all([getActiveServices(), getTimeSlots(), getClosingTime()]);
   const service = services.find((s) => s.id === input.serviceId);
   if (!service) return { error: 'Escolha um serviço.' };
@@ -122,7 +125,7 @@ export async function createBooking(input: {
  * estiver logada, todos os do cadastro dela. Os deste aparelho passam a pertencer ao cadastro.
  */
 export async function getMyBookings(ids: string[]): Promise<PublicBooking[]> {
-  const valid = ids.filter((id) => UUID.test(id)).slice(0, 50);
+  const valid = (Array.isArray(ids) ? ids : []).filter((id) => typeof id === 'string' && UUID.test(id)).slice(0, 50);
   if (!supabaseConfigured()) return [];
   const client = await getCurrentClient();
   if (!client && valid.length === 0) return [];
@@ -147,7 +150,7 @@ export async function getMyBookings(ids: string[]): Promise<PublicBooking[]> {
 /** A cliente cancela o próprio agendamento (só quem tem o ID, guardado no aparelho dela). */
 export async function cancelMyBooking(id: string): Promise<{ ok: true } | { error: string }> {
   if (!supabaseConfigured()) return { error: NOT_CONFIGURED };
-  if (!UUID.test(id)) return { error: 'Agendamento não encontrado.' };
+  if (typeof id !== 'string' || !UUID.test(id)) return { error: 'Agendamento não encontrado.' };
   const supabase = createServiceClient();
   const { data: b, error } = await supabase.from('bookings').select('date, time, status').eq('id', id).maybeSingle();
   if (error) { console.error('cancelMyBooking', error); return { error: 'Não foi possível cancelar. Tente novamente.' }; }
